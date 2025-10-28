@@ -116,21 +116,27 @@ function App() {
           />
         )}
 
-        <BookForm
-          onSubmit={editingBook ? handleUpdateBook : handleAddBook}
-          editingBook={editingBook}
-          onCancel={handleCancelEdit}
-        />
+        <div className="main-container">
+          <div className="form-section">
+            <BookForm
+              onSubmit={editingBook ? handleUpdateBook : handleAddBook}
+              editingBook={editingBook}
+              onCancel={handleCancelEdit}
+            />
+          </div>
 
-        {loading ? (
-          <LoadingSpinner message="Loading books..." />
-        ) : (
-          <BookList
-            books={books}
-            onEdit={handleEditBook}
-            onDelete={handleDeleteBook}
-          />
-        )}
+          <div className="books-section">
+            {loading ? (
+              <LoadingSpinner message="Loading books..." />
+            ) : (
+              <BookList
+                books={books}
+                onEdit={handleEditBook}
+                onDelete={handleDeleteBook}
+              />
+            )}
+          </div>
+        </div>
       </main>
 
       <footer className="app-footer">
